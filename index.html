@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseBoard Realtime</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <div>
+            <strong>PulseBoard</strong>
+            <span>Live operations room</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <button class="active" type="button" title="Live room">
+            <span aria-hidden="true">Live</span>
+            Live Room
+          </button>
+          <button type="button" title="Tasks">
+            <span aria-hidden="true">Task</span>
+            Tasks
+          </button>
+          <button type="button" title="Signals">
+            <span aria-hidden="true">Sig</span>
+            Signals
+          </button>
+        </nav>
+
+        <section class="identity-panel" aria-labelledby="identity-title">
+          <h2 id="identity-title">You are online</h2>
+          <label>
+            Display name
+            <input id="nameInput" autocomplete="off" maxlength="24" />
+          </label>
+          <label>
+            Status
+            <select id="statusSelect">
+              <option value="reviewing">Reviewing</option>
+              <option value="building">Building</option>
+              <option value="shipping">Shipping</option>
+              <option value="focused">Focused</option>
+            </select>
+          </label>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Real-time workspace</p>
+            <h1>Team pulse, tasks, and messages in sync</h1>
+          </div>
+          <div class="connection-pill" id="connectionState">
+            <span></span>
+            Connected
+          </div>
+        </header>
+
+        <section class="metric-grid" aria-label="Live metrics">
+          <article class="metric-card">
+            <span>Online</span>
+            <strong id="onlineCount">1</strong>
+            <small>active sessions</small>
+          </article>
+          <article class="metric-card">
+            <span>Throughput</span>
+            <strong id="throughput">0</strong>
+            <small>events / min</small>
+          </article>
+          <article class="metric-card">
+            <span>Open Tasks</span>
+            <strong id="taskCount">0</strong>
+            <small>shared queue</small>
+          </article>
+          <article class="metric-card">
+            <span>Latency</span>
+            <strong id="latency">18ms</strong>
+            <small>local channel</small>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel task-panel" aria-labelledby="tasks-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Queue</p>
+                <h2 id="tasks-title">Shared tasks</h2>
+              </div>
+              <button id="seedTaskBtn" class="icon-button" type="button" title="Add sample task">+</button>
+            </div>
+
+            <form id="taskForm" class="task-form">
+              <input id="taskInput" type="text" maxlength="80" placeholder="Add a live task..." aria-label="Task title" />
+              <button type="submit">Add</button>
+            </form>
+
+            <div id="taskList" class="task-list" aria-live="polite"></div>
+          </section>
+
+          <section class="panel feed-panel" aria-labelledby="feed-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Room</p>
+                <h2 id="feed-title">Live conversation</h2>
+              </div>
+              <button id="clearBtn" class="ghost-button" type="button">Clear</button>
+            </div>
+
+            <div id="messageList" class="message-list" aria-live="polite"></div>
+
+            <form id="messageForm" class="message-form">
+              <input id="messageInput" type="text" maxlength="140" placeholder="Send an update..." aria-label="Message" />
+              <button type="submit">Send</button>
+            </form>
+          </section>
+
+          <section class="panel presence-panel" aria-labelledby="presence-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Presence</p>
+                <h2 id="presence-title">People online</h2>
+              </div>
+            </div>
+            <div id="presenceList" class="presence-list"></div>
+          </section>
+
+          <section class="panel signal-panel" aria-labelledby="signal-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Signals</p>
+                <h2 id="signal-title">Activity stream</h2>
+              </div>
+            </div>
+            <div class="signal-chart" id="signalChart" aria-label="Realtime activity chart"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
